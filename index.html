@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume & Portfolio Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- html2pdf CDN for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Resume & Portfolio Builder</h1>
+      <div class="actions">
+        <button id="exportPdf">Export to PDF</button>
+        <button id="downloadJson">Download JSON</button>
+        <button id="loadSample">Load Sample</button>
+        <select id="templateSelect">
+          <option value="classic">Classic</option>
+          <option value="modern">Modern</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <section class="editor">
+        <h2>Enter your details</h2>
+        <form id="resumeForm">
+          <label>Full name<input name="name" /></label>
+          <label>Title<input name="title" /></label>
+          <label>Summary<textarea name="summary"></textarea></label>
+          <label>Experience (one per line, format: Role | Company | Years)<textarea name="experience"></textarea></label>
+          <label>Education (one per line, format: Degree | School | Years)<textarea name="education"></textarea></label>
+          <label>Skills (comma separated)<input name="skills" /></label>
+          <label>Website / Portfolio URL<input name="website" /></label>
+          <div class="form-row">
+            <button type="button" id="updatePreview">Update Preview</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview">
+        <h2>Preview</h2>
+        <div id="previewContainer">
+          <!-- two templates -->
+          <article id="template-classic" class="template">
+            <header class="t-header">
+              <h1 id="p-name"></h1>
+              <p id="p-title"></p>
+            </header>
+            <section>
+              <h3>Summary</h3>
+              <p id="p-summary"></p>
+            </section>
+            <section>
+              <h3>Experience</h3>
+              <ul id="p-experience"></ul>
+            </section>
+            <section>
+              <h3>Education</h3>
+              <ul id="p-education"></ul>
+            </section>
+            <section>
+              <h3>Skills</h3>
+              <p id="p-skills"></p>
+            </section>
+            <footer id="p-website"></footer>
+          </article>
+
+          <article id="template-modern" class="template hidden">
+            <div class="modern-top">
+              <div>
+                <h1 id="m-name"></h1>
+                <p id="m-title"></p>
+              </div>
+              <div id="m-website"></div>
+            </div>
+            <div class="modern-body">
+              <aside>
+                <h4>Skills</h4>
+                <p id="m-skills"></p>
+                <h4>Education</h4>
+                <ul id="m-education"></ul>
+              </aside>
+              <section>
+                <h4>About</h4>
+                <p id="m-summary"></p>
+                <h4>Experience</h4>
+                <ul id="m-experience"></ul>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Static demo — no API keys required. Make it your own!</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

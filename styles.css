@@ -1,0 +1,42 @@
+/* Simple, clean styles */
+:root{
+  --bg:#f7f7fb;
+  --card:#ffffff;
+  --muted:#666;
+  --accent:#2b6cb0;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;padding:20px;background:var(--bg);color:#111}
+.container{max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+header h1{font-size:20px;margin:0}
+.actions{display:flex;gap:8px;align-items:center}
+button,select{padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.editor, .preview{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,60,0.06)}
+.editor h2,.preview h2{margin-top:0}
+label{display:block;margin-bottom:10px;font-size:14px}
+input[type="text"],input,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e2e8f0}
+textarea{min-height:70px;resize:vertical}
+.form-row{display:flex;gap:8px;margin-top:8px}
+.template{padding:18px;border:1px dashed #eee;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6))}
+.hidden{display:none}
+
+/* Classic template */
+.t-header{text-align:center}
+.t-header h1{margin:0;font-size:22px}
+.t-header p{margin:0;color:var(--muted)}
+
+/* Modern template */
+#template-modern .modern-top{display:flex;justify-content:space-between;align-items:center}
+.modern-body{display:flex;gap:18px;margin-top:12px}
+.modern-body aside{width:30%;background:#fafafa;padding:12px;border-radius:8px}
+.modern-body section{flex:1}
+
+/* Footer */
+footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:900px){
+  main{grid-template-columns:1fr}
+}
